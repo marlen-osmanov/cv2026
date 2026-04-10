@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marlen Osmanov — Principal I&C Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f14;
+    --bg2: #111820;
+    --bg3: #16202c;
+    --panel: #1a2535;
+    --border: #243347;
+    --accent: #00c8ff;
+    --accent2: #ff6b35;
+    --text: #c8d8e8;
+    --text-dim: #607080;
+    --text-bright: #eaf3ff;
+    --mono: 'Share Tech Mono', monospace;
+    --sans: 'Barlow', sans-serif;
+    --cond: 'Barlow Condensed', sans-serif;
+    --glow: 0 0 18px rgba(0,200,255,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ─── GRID BACKGROUND ─────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,200,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,200,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ─── HEADER ──────────────────────────────────── */
+  .hero {
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .hero-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.5s 0.1s forwards;
+  }
+
+  .hero-label::before { content: '// '; opacity: 0.5; }
+
+  .hero h1 {
+    font-family: var(--cond);
+    font-size: clamp(42px, 8vw, 76px);
+    font-weight: 700;
+    color: var(--text-bright);
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.5s 0.2s forwards;
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero-title {
+    font-family: var(--cond);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--accent2);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 10px;
+    opacity: 0;
+    animation: fadeUp 0.5s 0.3s forwards;
+  }
+
+  .hero-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin-top: 28px;
+    opacity: 0;
+    animation: fadeUp 0.5s 0.4s forwards;
+  }
+
+  .hero-contacts a, .hero-contacts span {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-contacts a:hover { color: var(--accent); }
+
+  .hero-contacts .dot {
+    width: 5px; height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+
+  /* ─── NAV ─────────────────────────────────────── */
+  .subnav {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+    opacity: 0;
+    animation: fadeUp 0.5s 0.5s forwards;
+  }
+
+  .subnav::-webkit-scrollbar { display: none; }
+
+  .subnav a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 14px 20px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .subnav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ─── SECTION ─────────────────────────────────── */
+  .section {
+    padding-top: 60px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+
+  .section.visible { opacity: 1; transform: none; }
+
+  .sec-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .sec-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    flex-shrink: 0;
+  }
+
+  .sec-header h2 {
+    font-family: var(--cond);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-bright);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .sec-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  /* ─── SUMMARY ─────────────────────────────────── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 680px) { .summary-grid { grid-template-columns: 1fr; } }
+
+  .summary-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.6;
+    transition: border-left-color 0.2s, background 0.2s;
+  }
+
+  .summary-item:hover {
+    border-left-color: var(--accent2);
+    background: var(--bg3);
+  }
+
+  /* ─── EXPERIENCE ──────────────────────────────── */
+  .exp-entry {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 48px;
+  }
+
+  .exp-entry::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: -48px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--border));
+  }
+
+  .exp-entry:last-child::before { display: none; }
+
+  .exp-entry::after {
+    content: '';
+    position: absolute;
+    left: -4px; top: 6px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: var(--glow);
+  }
+
+  .exp-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .exp-company {
+    font-family: var(--cond);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-bright);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .exp-company a { color: inherit; text-decoration: none; }
+  .exp-company a:hover { color: var(--accent); }
+
+  .exp-period {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    margin-left: auto;
+  }
+
+  .exp-location {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  .exp-role {
+    font-family: var(--cond);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    margin-top: 2px;
+  }
+
+  .exp-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .exp-list li {
+    font-size: 13.5px;
+    color: var(--text);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.55;
+  }
+
+  .exp-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  /* ─── SKILLS ──────────────────────────────────── */
+  .skills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    background: var(--panel);
+    text-transform: uppercase;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,200,255,0.06);
+    box-shadow: var(--glow);
+  }
+
+  /* ─── EDUCATION / CERTS ───────────────────────── */
+  .edu-grid, .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+
+  .edu-card, .cert-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 18px 20px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .edu-card:hover, .cert-card:hover {
+    border-color: var(--accent);
+    background: var(--bg3);
+  }
+
+  .edu-card .degree, .cert-card .cert-name {
+    font-family: var(--cond);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-bright);
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+
+  .edu-card .institution, .cert-card .cert-org {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+
+  .edu-card .year, .cert-card .cert-year {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── PROJECTS ────────────────────────────────── */
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+
+  .proj-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .proj-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .proj-card:hover { border-color: var(--accent); }
+  .proj-card:hover::before { opacity: 1; }
+
+  .proj-type {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 6px;
+  }
+
+  .proj-name {
+    font-family: var(--cond);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-bright);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+
+  .proj-company {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+
+  .proj-period {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+  }
+
+  .proj-desc {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    margin-top: 6px;
+  }
+
+  /* ─── FOOTER ──────────────────────────────────── */
+  .footer {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-name {
+    font-family: var(--cond);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-bright);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .footer-note {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* ─── ANIMATIONS ──────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ─── RESPONSIVE ──────────────────────────────── */
+  @media (max-width: 600px) {
+    .page { padding: 0 16px 60px; }
+    .hero { padding: 48px 0 40px; }
+    .exp-period { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ HERO ══ -->
+  <header class="hero">
+    <div class="hero-label">Principal Engineer — Instrumentation &amp; Control Systems</div>
+    <h1>Marlen <span>Osmanov</span></h1>
+    <div class="hero-title">16+ years · Oil &amp; Gas · LNG · Power Generation</div>
+    <div class="hero-contacts">
+      <span><span class="dot"></span>Tashkent, Uzbekistan</span>
+      <a href="mailto:marlenosmanovzv@gmail.com"><span class="dot"></span>marlenosmanovzv@gmail.com</a>
+      <a href="tel:+998901118980"><span class="dot"></span>+998 90 111 8980</a>
+      <a href="https://linkedin.com/in/marlenosmanov" target="_blank" rel="noopener"><span class="dot"></span>linkedin.com/in/marlenosmanov</a>
+      <span><span class="dot"></span>WeChat: Marlen_uz</span>
+    </div>
+  </header>
+
+  <!-- ══ NAV ══ -->
+  <nav class="subnav">
+    <a href="#summary">Summary</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#certifications">Certifications</a>
+  </nav>
+
+  <!-- ══ SUMMARY ══ -->
+  <section class="section" id="summary">
+    <div class="sec-header">
+      <span class="sec-label">01</span>
+      <h2>Summary</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-item">Over 16 years across FEED, detailed engineering, site support, FAT/SAT, and commissioning of Instrumentation and ICSS packages in Oil &amp; Gas and LNG projects.</div>
+      <div class="summary-item">Detailed design expertise: control valve &amp; flow meter sizing, function logic, FCS configuration, C&amp;E matrices, F&amp;G systems, material requisitions, and data sheets.</div>
+      <div class="summary-item">Active participation in HAZOP, LOPA, SIL verification, risk assessment, IPF/SIL classification meetings, and safety audits workshops.</div>
+      <div class="summary-item">ICSS architecture generation and review: PLC/SIS/F&amp;G system drawings, marshalling cabinets, local control panel GAs, ESD/MOS consoles, and control room layouts.</div>
+      <div class="summary-item">Proficient in Yokogawa Centum VP &amp; Prosafe, Honeywell Experion PKS, Smart Plant Instrumentation (SPI/Hexagon), and a wide range of field instruments.</div>
+      <div class="summary-item">Skilled in international codes: ANSI, IEC, ATEX, NFPA, ISA, ISO, EN. Proficient in CONVAL, InstruCALC, SPI calculations, and technical documentation management.</div>
+    </div>
+  </section>
+
+  <!-- ══ EXPERIENCE ══ -->
+  <section class="section" id="experience">
+    <div class="sec-header">
+      <span class="sec-label">02</span>
+      <h2>Work Experience</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="exp-entry">
+      <div class="exp-meta">
+        <span class="exp-company"><a href="https://www.sgc-oc.com/" target="_blank">Surhan Gas Chemical Operating Company</a></span>
+        <span class="exp-location">Tashkent</span>
+        <span class="exp-period">01/2023 — 03/2026</span>
+      </div>
+      <div class="exp-role">Principal I&amp;C Engineer — Project Department</div>
+      <ul class="exp-list">
+        <li>Led I&amp;C discipline in Owner's team overseeing ICSS package scope from vendor selection through FAT and pre-commissioning</li>
+        <li>Drove on-time placement of Instrumentation and ICSS package orders through effective EPC contractor interaction</li>
+        <li>Managed design change in Instrumentation and ICSS packages within project budget and schedule framework</li>
+        <li>Conducted review and analysis of material requisitions, scope of works, technical clarifications, and TBE</li>
+        <li>Enhanced interface analysis effectiveness between ICSS vendor and package vendors within 9 months</li>
+        <li>Actively participated in ICSS vendor FAT; verified PCS, ESD, SIS, and FGS software against C&amp;E matrix, P&ID, SLD, FDS</li>
+        <li>Monitored punch-list generation and closure at FAT staging area; escalated critical items to ICSS vendor</li>
+      </ul>
+    </div>
+
+    <div class="exp-entry">
+      <div class="exp-meta">
+        <span class="exp-company"><a href="http://yamallng.ru/" target="_blank">JSC "Yamal LNG"</a></span>
+        <span class="exp-location">Moscow / Sabetta</span>
+        <span class="exp-period">02/2017 — 12/2022</span>
+      </div>
+      <div class="exp-role">I&amp;C Engineer — LNG Plant Engineering Department (MOC Team)</div>
+      <ul class="exp-list">
+        <li>Managed ICSS and Instrumentation engineering including PCS/SIS logic development, architecture, network infrastructure, cyber security, hardware/software FAT/IFAT/SAT</li>
+        <li>Enhanced LNG plant integrity and operability through reengineering SIS intercommunication philosophy and developing plant hierarchy for ICSS</li>
+        <li>Successfully modified critical ICSS logic: main dehydrators sequence, LNG rundown interlocks; resolved package integration and time synchronisation issues</li>
+        <li>Supervised ICSS and vendor package commissioning, construction, and integration activities</li>
+        <li>Participated in HAZOP/SIL review/RAM analysis; expertise on Control Philosophy, SLDs, Loop Diagrams, C&amp;E Diagrams for Train 4</li>
+        <li>Data control for Instrumentation in Smart Plant Instrumentation (Hexagon) database; quality monitoring of SPI calculations</li>
+        <li>Analysed technical quotations for Instrumentation and ICSS, resulting in a 30% decrease in rework</li>
+        <li>Managed ICSS and Instrumentation packages maintenance contracts and maintenance plans</li>
+      </ul>
+    </div>
+
+    <div class="exp-entry">
+      <div class="exp-meta">
+        <span class="exp-company"><a href="https://www.lukoil.com/" target="_blank">JSC "Lukoil-Nizhnevolzhskneft"</a></span>
+        <span class="exp-location">Astrakhan</span>
+        <span class="exp-period">08/2014 — 01/2017</span>
+      </div>
+      <div class="exp-role">Lead Instrumentation &amp; Control Engineer — Project Office</div>
+      <ul class="exp-list">
+        <li>Developed I&amp;C solutions for Rakushechnoe and Filanovskoye offshore fields at pre-FEED, FEED, and Detail Design stages</li>
+        <li>Prepared technical requirements for instrumentation and control systems for drilling rigs and living quarters</li>
+        <li>Design optimisation of I&amp;C systems for drilling and ship systems</li>
+        <li>Expert evaluation of project documentation; coordination of technical specifications for equipment procurement</li>
+        <li>Verification of compliance with RMRS, ABS, DNV GL requirements and Russian Federation federal laws</li>
+      </ul>
+    </div>
+
+    <div class="exp-entry">
+      <div class="exp-meta">
+        <span class="exp-company"><a href="https://cdbcorall.ru/" target="_blank">PJSC "Central Design Bureau Corall"</a></span>
+        <span class="exp-location">Sevastopol</span>
+        <span class="exp-period">08/2008 — 07/2014</span>
+      </div>
+      <div class="exp-role">I&amp;C Design Engineer — Drilling Equipment</div>
+      <ul class="exp-list">
+        <li>Developed technical requirements for procurement of drilling and technological site equipment</li>
+        <li>Site supervision at Arcticheskaya SEFDR, Severodvinsk, Prirazlomnaya Offshore Ice-Resistant Fixed Platform (Barents Sea)</li>
+        <li>Participated in commissioning of NOV, Aker Kvarner drilling complex at Prirazlomnaya OIFP</li>
+        <li>Technical documentation development and as-built issue; negotiated solutions with RMRS and customer representatives</li>
+        <li>Implemented Schlumberger geological study station for Prirazlomnaya OIFP</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ PROJECTS ══ -->
+  <section class="section" id="projects">
+    <div class="sec-header">
+      <span class="sec-label">03</span>
+      <h2>Key Projects</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-type">Onshore Gas</div>
+        <div class="proj-name">Boysun Gas Plant</div>
+        <div class="proj-company">Surhan Gas Chemical LLC</div>
+        <div class="proj-period">01/2023 — 03/2026</div>
+        <div class="proj-desc">Detail design, construction support, EPC supervising</div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-type">LNG · Trains 1–3</div>
+        <div class="proj-name">Yamal LNG</div>
+        <div class="proj-company">JSC "Yamal LNG"</div>
+        <div class="proj-period">02/2017 — 12/2022</div>
+        <div class="proj-desc">Design &amp; construction support; MOC modifications</div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-type">LNG · Train 4</div>
+        <div class="proj-name">Yamal LNG Train 4</div>
+        <div class="proj-company">JSC "Yamal LNG"</div>
+        <div class="proj-period">01/2020 — 12/2022</div>
+        <div class="proj-desc">FEED and Detailed Design stages</div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-type">Offshore · Caspian</div>
+        <div class="proj-name">Rakushechnoe Field</div>
+        <div class="proj-company">JSC "Lukoil-Nizhnevolzhskneft"</div>
+        <div class="proj-period">08/2014 — 01/2017</div>
+        <div class="proj-desc">Pre-FEED and FEED design support</div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-type">Offshore · Arctic</div>
+        <div class="proj-name">Prirazlomnaya OIFP</div>
+        <div class="proj-company">PJSC "Central Design Bureau Corall"</div>
+        <div class="proj-period">08/2008 — 07/2014</div>
+        <div class="proj-desc">Detail design and construction support, Project 20042</div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-type">Offshore · Jack-Up</div>
+        <div class="proj-name">Arcticheskaya / Murmanskaya</div>
+        <div class="proj-company">PJSC "Central Design Bureau Corall"</div>
+        <div class="proj-period">08/2008 — 07/2014</div>
+        <div class="proj-desc">Detail design and construction support</div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-type">Offshore · Oil</div>
+        <div class="proj-name">LSP-1 Filanovsky Field</div>
+        <div class="proj-company">PJSC "Central Design Bureau Corall"</div>
+        <div class="proj-period">08/2008 — 07/2014</div>
+        <div class="proj-desc">Detail design and construction support</div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-type">Offshore</div>
+        <div class="proj-name">SSDR Polyarnaya Zvezda · BK-1/BK-2/RCDM</div>
+        <div class="proj-company">PJSC "Central Design Bureau Corall"</div>
+        <div class="proj-period">08/2008 — 07/2014</div>
+        <div class="proj-desc">Wellhead platforms &amp; SSDR — detail design and construction support</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SKILLS ══ -->
+  <section class="section" id="skills">
+    <div class="sec-header">
+      <span class="sec-label">04</span>
+      <h2>Technical Skills</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="skills-wrap">
+      <span class="skill-tag">AutoCAD</span>
+      <span class="skill-tag">AVEVA Engineering</span>
+      <span class="skill-tag">Smart Plant Instrumentation</span>
+      <span class="skill-tag">SolidWorks</span>
+      <span class="skill-tag">CONVAL</span>
+      <span class="skill-tag">InstruCalc</span>
+      <span class="skill-tag">PI Vision</span>
+      <span class="skill-tag">Yokogawa Centum VP</span>
+      <span class="skill-tag">Yokogawa Prosafe</span>
+      <span class="skill-tag">Honeywell Experion PKS</span>
+      <span class="skill-tag">ICSS Architecture</span>
+      <span class="skill-tag">PCS / ESD / SIS / F&G</span>
+      <span class="skill-tag">DCS Configuration</span>
+      <span class="skill-tag">FAT / SAT</span>
+      <span class="skill-tag">HAZOP</span>
+      <span class="skill-tag">SIL / LOPA</span>
+      <span class="skill-tag">C&E Matrix</span>
+      <span class="skill-tag">P&ID Review</span>
+      <span class="skill-tag">Loop Diagrams</span>
+      <span class="skill-tag">Installation Drawings</span>
+      <span class="skill-tag">Instrument Data Sheets</span>
+      <span class="skill-tag">Material Take-Off</span>
+      <span class="skill-tag">TBE / TQ</span>
+      <span class="skill-tag">FEED / Pre-FEED / DD</span>
+      <span class="skill-tag">Process Control</span>
+      <span class="skill-tag">HART / FF / Profibus / DeviceNet</span>
+      <span class="skill-tag">APL / MB</span>
+      <span class="skill-tag">Analyzer Systems</span>
+      <span class="skill-tag">ISA · IEC · API · ATEX · NFPA</span>
+      <span class="skill-tag">RMRS · ABS · DNV GL</span>
+      <span class="skill-tag">EPC Supervision</span>
+      <span class="skill-tag">MOC</span>
+      <span class="skill-tag">English (Fluent)</span>
+      <span class="skill-tag">Russian (Fluent)</span>
+    </div>
+  </section>
+
+  <!-- ══ EDUCATION ══ -->
+  <section class="section" id="education">
+    <div class="sec-header">
+      <span class="sec-label">05</span>
+      <h2>Education</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="degree">Master of Radioelectronics</div>
+        <div class="institution">Sub-department of Radioengineering<br>Sevastopol National Technical University</div>
+        <div class="year">2007 — 2008</div>
+      </div>
+      <div class="edu-card">
+        <div class="degree">Bachelor of Radioelectronics</div>
+        <div class="institution">Sub-department of Radioengineering<br>Sevastopol National Technical University</div>
+        <div class="year">2003 — 2007</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CERTIFICATIONS ══ -->
+  <section class="section" id="certifications">
+    <div class="sec-header">
+      <span class="sec-label">06</span>
+      <h2>Certifications &amp; Memberships</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-name">ISA Member</div>
+        <div class="cert-org">International Society of Automation</div>
+        <div class="cert-year">2026</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-name">Chartered Engineer (CEng) — In Progress</div>
+        <div class="cert-org">UK-SPEC</div>
+        <div class="cert-year">2025</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-name">Member of the Institution of Engineering &amp; Technology</div>
+        <div class="cert-org">IET</div>
+        <div class="cert-year">March 2025</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-name">Smart Instrumentation Designer</div>
+        <div class="cert-org">Hexagon LLC (Intergraph)</div>
+        <div class="cert-year">2023</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-name">Smart Instrumentation Training</div>
+        <div class="cert-org">Hexagon LLC (Intergraph)</div>
+        <div class="cert-year">2022</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-name">Additional Education — I&C / ESD / DCS Design</div>
+        <div class="cert-org">Progress Center</div>
+        <div class="cert-year">2015</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-name">IPMS Course for Lukoil EPC Projects</div>
+        <div class="cert-org">Moscow School of Management</div>
+        <div class="cert-year">2015</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <span class="footer-name">Marlen Osmanov</span>
+    <span class="footer-note">// Principal I&amp;C Engineer · Tashkent, Uzbekistan · 2026</span>
+  </footer>
+
+</div>
+
+<script>
+  // Scroll-reveal for sections
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+  }, { threshold: 0.07 });
+
+  document.querySelectorAll('.section').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
